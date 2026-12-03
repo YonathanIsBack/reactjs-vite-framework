@@ -1,0 +1,37 @@
+﻿export interface Category {
+  [key: string]: unknown;
+  id: number;
+  name: string;
+  createdAt: string;
+  updatedAt: string | null;
+  rowversion: number;
+}
+
+export interface User {
+  [key: string]: unknown;
+  id: number;
+  displayName: string;
+  username: string;
+  isActive: number;
+  lastLogin: string | null;
+  createdAt: string;
+  updatedAt: string | null;
+  rowversion: number;
+}
+
+export interface ColumnOption {
+  detail?: boolean;
+  edit?: boolean;
+  delete?: boolean;
+}
+
+export interface Column {
+  columName: string;
+  columnType: string;
+  label: string;
+  alignment?: 'Left' | 'Right' | 'Center';
+  option?: ColumnOption | ((item: Record<string, unknown>) => ColumnOption);
+  parentKey?: string;
+  flex?: number;
+  formatter?: (value: unknown) => string;
+}
